@@ -94,16 +94,16 @@ const SidebarComponent = () => {
     //   icon: <HelpCircle />,
     //   expandable : true
     // },
-       {
-      label: "Class",
-      icon: <HelpCircle />,
-      route: COURSES,
-     },
-      {
-      label: "Fee",
-      icon: <HelpCircle />,
-      route: FEES,
-     },
+    //    {
+    //   label: "Class",
+    //   icon: <HelpCircle />,
+    //   route: COURSES,
+    //  },
+    //   {
+    //   label: "Fee",
+    //   icon: <HelpCircle />,
+    //   route: FEES,
+    //  },
    
   ];
 

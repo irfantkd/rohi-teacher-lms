@@ -71,7 +71,7 @@ const SignInHero = () => {
         if (Object.keys(validationErrors).length === 0) {
           try {
             const res = await login({
-              path: "user/authentication/login",
+              path: "teacher/authentication/login",
               body: values,
             }).unwrap();
             resetForm();
