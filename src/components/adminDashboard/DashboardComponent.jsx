@@ -1,9 +1,11 @@
 import { User, BookOpen, Calendar, Award, Mail, Phone, MapPin, Clock } from 'lucide-react';
 import { useSelector } from 'react-redux';
+import { useGetQuery } from '../../api/apiSlice';
 
 const DashboardComponent = () => {
-  // Get actual teacher data from Redux store
-  const user = useSelector((state) => state.auth.user);
+  const {data : teacherData} = useGetQuery({
+    path : "/teacher/get-teacher"
+  })
   
   const currentDate = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -20,23 +22,25 @@ const DashboardComponent = () => {
   const statsCards = [
     {
       title: "Active Classes",
-      value: user?.batch_count || 0,
+      value: teacherData?.data?.batch_count || 0,
       icon: <BookOpen className="w-6 h-6" />,
       color: "from-blue-500 to-blue-600"
     },
     {
       title: "Experience",
-      value: `${user?.experience || 0} Years`,
+      value: `${teacherData?.data?.experience || 0} Years`,
       icon: <Award className="w-6 h-6" />,
       color: "from-purple-500 to-purple-600"
     },
     {
       title: "Total Students",
-      value: user?.classes?.reduce((acc, cls) => acc + (cls.students_count || 0), 0) || 0,
+      value: teacherData?.data?.classes?.reduce((acc, cls) => acc + (cls.students_count || 0), 0) || 0,
       icon: <User className="w-6 h-6" />,
       color: "from-green-500 to-green-600"
     }
   ];
+
+
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-6">
@@ -46,7 +50,7 @@ const DashboardComponent = () => {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="text-4xl font-bold mb-2">
-                Welcome back, {user?.first_name || 'Teacher'}! 👋
+                Welcome back, {teacherData?.data?.first_name || 'Teacher'}! 👋
               </h1>
               <p className="text-blue-100 text-lg">
                 Here's your dashboard overview
@@ -64,9 +68,9 @@ const DashboardComponent = () => {
             </div>
             <div className="hidden md:block">
               <div className="w-24 h-24 rounded-full bg-white/20 flex items-center justify-center backdrop-blur-sm">
-                {user?.avatar?.file_url ? (
+                {teacherData?.data?.avatar?.file_url ? (
                   <img 
-                    src={user.avatar.file_url} 
+                    src={teacherData?.data?.avatar.file_url} 
                     alt="Profile" 
                     className="w-full h-full rounded-full object-cover"
                   />
@@ -84,9 +88,9 @@ const DashboardComponent = () => {
           <div className="lg:col-span-1 bg-white rounded-2xl shadow-lg p-6">
             <div className="flex flex-col items-center">
               <div className="relative mb-4">
-                {user?.avatar?.file_url ? (
+                {teacherData?.data?.avatar?.file_url ? (
                   <img
-                    src={user.avatar.file_url}
+                    src={teacherData?.data?.avatar.file_url}
                     alt="Profile"
                     className="w-32 h-32 rounded-full object-cover border-4 border-[#014376]"
                   />
@@ -96,34 +100,34 @@ const DashboardComponent = () => {
                   </div>
                 )}
                 <div className={`absolute bottom-0 right-0 w-6 h-6 rounded-full border-4 border-white ${
-                  user?.active_status === "1" ? "bg-green-500" : "bg-gray-400"
+                  teacherData?.data?.active_status === "1" ? "bg-green-500" : "bg-gray-400"
                 }`}></div>
               </div>
               
               <h2 className="text-2xl font-bold text-gray-800 mb-1">
-                {user?.first_name || ''} {user?.last_name || ''}
+                {teacherData?.data?.first_name || ''} {teacherData?.data?.last_name || ''}
               </h2>
               <p className="text-[#014376] font-semibold mb-4">
-                {user?.designation || 'Teacher'}
+                {teacherData?.data?.designation || 'Teacher'}
               </p>
               
               <div className="w-full space-y-3">
-                {user?.email && (
+                {teacherData?.data?.email && (
                   <div className="flex items-center gap-3 text-gray-600">
                     <Mail className="w-5 h-5 text-[#014376]" />
-                    <span className="text-sm truncate">{user.email}</span>
+                    <span className="text-sm truncate">{teacherData?.data?.email}</span>
                   </div>
                 )}
-                {user?.contact && (
+                {teacherData?.data?.contact && (
                   <div className="flex items-center gap-3 text-gray-600">
                     <Phone className="w-5 h-5 text-[#014376]" />
-                    <span className="text-sm">{user.contact}</span>
+                    <span className="text-sm">{teacherData?.data?.contact}</span>
                   </div>
                 )}
-                {user?.city && (
+                {teacherData?.data?.city && (
                   <div className="flex items-center gap-3 text-gray-600">
                     <MapPin className="w-5 h-5 text-[#014376]" />
-                    <span className="text-sm">{user.city}</span>
+                    <span className="text-sm">{teacherData?.data?.city}</span>
                   </div>
                 )}
               </div>
@@ -154,7 +158,7 @@ const DashboardComponent = () => {
         {/* Quick Info Section */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Qualification Card */}
-          {user?.qualification && (
+          {teacherData?.data?.qualification && (
             <div className="bg-white rounded-2xl shadow-lg p-6">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
@@ -163,7 +167,7 @@ const DashboardComponent = () => {
                 <h3 className="text-xl font-bold text-gray-800">Qualification</h3>
               </div>
               <p className="text-gray-600 text-lg">
-                {user.qualification}
+                {teacherData?.data?.qualification}
               </p>
             </div>
           )}

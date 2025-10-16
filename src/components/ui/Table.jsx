@@ -85,7 +85,7 @@ const Table = ({
 }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const [number, setNumber] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(5);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
   const [selectedRows, setSelectedRows] = useState([]);
   const [selectAll, setSelectAll] = useState(false);
   const [switchStates, setSwitchStates] = useState({});
@@ -112,7 +112,7 @@ const Table = ({
     }, {});
 
     setSwitchStates(initialSwitchStates);
-  }, [data]);
+  }, []);
 
   const handleSwitchCheckboxChange = (id) => {
     const newState = !switchStates[id];

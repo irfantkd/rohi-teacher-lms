@@ -43,6 +43,7 @@ import {
   WS_EXPENSES,
 } from "../routes/RouteConstants";
 import SidebarLogo from "./SidebarLogo";
+import StudentsComponent from "../students/StudentsComponent";
 
 const SidebarComponent = () => {
   const navigate = useNavigate();
@@ -60,6 +61,11 @@ const SidebarComponent = () => {
       label: "Dashboard",
       icon: <LayoutDashboard />,
       route: DASHBOARD,
+    },
+      {
+      label: "Students",
+      icon: <GraduationCap/>,
+      route: STUDENTS,
     },
     // {
     //   route: STUDENTS,
